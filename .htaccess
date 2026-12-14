@@ -1,0 +1,6 @@
+# Evita que o navegador mostre versões antigas do HTML depois de uma atualização
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

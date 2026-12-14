@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recebemos seu pedido | Voe Mais Barato</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612142116">
+<style>
+  body{background:var(--navy-950);color:var(--cream);min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px 20px}
+  .ty{max-width:560px;display:grid;justify-items:center;gap:22px}
+  .ty img{width:150px;height:auto}
+  .ty h1{font-size:clamp(38px,7vw,60px);font-weight:600;letter-spacing:-.04em}
+  .ty h1 em{color:var(--orange)}
+  .ty p{color:rgba(244,241,234,.72)}
+  .plane{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:rgba(235,94,31,.15);box-shadow:inset 0 0 0 1px rgba(235,94,31,.4);animation:fadeUp .8s var(--ease) both}
+  .plane svg{width:56px;height:56px;fill:var(--orange);animation:takeoff 2.4s var(--ease) infinite}
+  @keyframes takeoff{0%{transform:translate(-20px,20px) rotate(-35deg);opacity:0}30%,70%{transform:rotate(-35deg);opacity:1}100%{transform:translate(30px,-30px) rotate(-35deg);opacity:0}}
+  .ty small{color:rgba(244,241,234,.45)}
+</style>
+<script src="assets/js/config.js?v=202612142116"></script>
+<script>
+var VMB_LEAD = {};
+try { VMB_LEAD = JSON.parse(sessionStorage.getItem('vmb_lead') || '{}'); } catch (e) {}
+if (window.VMB && VMB.PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', VMB.PIXEL_ID);
+  fbq('track', 'PageView');
+  // Lead: só dispara aqui se ainda não disparou no envio do formulário (evita contar 2x)
+  if (!VMB_LEAD.fired) {
+    fbq('track', 'Lead', { content_name: VMB_LEAD.nome || 'Pacotes 2027', value: VMB_LEAD.valor || 0, currency: 'BRL' }, VMB_LEAD.id ? { eventID: VMB_LEAD.id } : {});
+  }
+}
+</script>
+</head>
+<body>
+  <main class="ty">
+    <img src="assets/img/logo-light.webp" alt="Voe Mais Barato" width="440" height="378">
+    <div class="plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+    <h1><span id="hi">Pronto!</span> <em>Sua viagem já decolou.</em></h1>
+    <p>Estamos abrindo o WhatsApp com as suas respostas. É só tocar em <strong>enviar</strong> que um consultor da Voe Mais Barato continua o atendimento por lá.</p>
+    <a class="btn btn-orange btn-lg" id="waBtn" href="#">Abrir o WhatsApp</a>
+    <small>Se o WhatsApp não abrir sozinho, toque no botão acima.</small>
+    <a href="index.html" style="color:rgba(244,241,234,.6);font-size:14px">← Voltar para os pacotes</a>
+  </main>
+<script>
+(function () {
+  var num = String((window.VMB && VMB.WHATSAPP) || '').replace(/\D/g, '');
+  var url = VMB_LEAD.wa || ('https://wa.me/' + num + '?text=' + encodeURIComponent('Olá, Voe Mais Barato! Quero um orçamento dos pacotes 2027.'));
+  var btn = document.getElementById('waBtn');
+  btn.href = url;
+  if (VMB_LEAD.first) document.getElementById('hi').textContent = 'Obrigado, ' + VMB_LEAD.first + '!';
+  if (VMB_LEAD.wa && !VMB_LEAD.opened) {
+    VMB_LEAD.opened = true;
+    try { sessionStorage.setItem('vmb_lead', JSON.stringify(VMB_LEAD)); } catch (e) {}
+    setTimeout(function () { location.href = url; }, 1400);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+VOE MAIS BARATO · SITE PACOTES 2027
+===================================
+
+COMO SUBIR NA HOSTINGER
+1. Painel Hostinger > Gerenciador de Arquivos > public_html.
+2. Envie o arquivo voemaisbarato-pacotes.zip e clique em "Extrair".
+   O index.html precisa ficar direto dentro de public_html (não numa subpasta).
+3. Acesse o domínio e teste o formulário até abrir o WhatsApp.
+
+O QUE VOCÊ PRECISA TROCAR (PENDÊNCIAS)
+[ ] assets/js/config.js  -> INSTAGRAM_POSTS: cole os links dos posts/reels (Instagram > ··· > Copiar link)
+[ ] assets/js/config.js  -> FEEDBACKS: prints de clientes salvos em assets/img/feedbacks/
+    (enquanto as duas listas estiverem vazias, a seção mostra só o botão "siga no Instagram")
+[ ] assets/js/config.js  -> PIXEL_ID  (ID do Meta Pixel; vazio = Pixel desligado)
+[ ] assets/js/config.js  -> WHATSAPP  (formato 55 + DDD + número, só dígitos)
+[ ] index.html           -> og:image: troque "SEU-DOMINIO.com.br" pelo domínio real
+[ ] index.html (rodapé)  -> CNPJ e Cadastur: [PREENCHER]
+[ ] index.html (seção Nossa agência) -> [PREENCHER ENDEREÇO DA LOJA]
+[ ] privacidade.html     -> razão social, CNPJ e e-mail de contato (modelo base, revisar)
+[ ] [TROCAR FOTO] As imagens dos pacotes são ilustrações animadas em SVG (balões na
+    Capadócia, Andes com neve, lago de Bariloche), dentro de cada <div class="gate-bg">.
+    Para usar fotos reais, troque o <svg> por <img src="assets/img/xxx.webp" width="960" height="1200" style="width:100%;height:100%;object-fit:cover">.
+
+FORMULÁRIO DE PRÉ-QUALIFICAÇÃO (pop-up, 4 etapas)
+Abre por cima da página em qualquer botão "Quero meu orçamento" / "Quero esse pacote"
+(já com o pacote marcado). No celular sobe de baixo como gaveta. Fecha com X, Esc ou clicando fora.
+Link direto que já abre o pop-up: https://SEU-DOMINIO.com.br/#orcamento
+1. Pacote  2. Datas, nº de pessoas e passaporte (só aparece para Turquia)
+3. Forma de pagamento e prazo para fechar  4. Nome, WhatsApp, cidade, e-mail, consentimento LGPD
+Ao enviar: vai para obrigado.html, que abre o WhatsApp com todas as respostas já escritas.
+UTMs e fbclid são capturados e a origem (utm_source / utm_campaign) vai no fim da mensagem.
+
+EVENTOS DO META PIXEL
+- PageView ........ ao abrir index.html e obrigado.html
+- ViewContent ..... quando o pop-up de resumo de um pacote é aberto (content_name, value, BRL)
+- InitiateCheckout  quando o pop-up do formulário é aberto pela primeira vez
+- Contact ......... clique no botão flutuante de WhatsApp e links "WhatsApp" do site
+- Lead ............ no envio do formulário (com eventID e valor do pacote).
+                    obrigado.html só dispara Lead se a pessoa chegou sem passar pelo
+                    formulário, para não contar em dobro.
+Confira com a extensão "Meta Pixel Helper" no Chrome.
+
+ANIMAÇÕES
+Capa: globo 3D pontilhado (arrastável) que voa até cada destino com a rota e o avião animados,
++ painel de embarque estilo aeroporto com letras que viram (destino, data, pax, parcela).
+Pacotes: seção "portões de embarque" logo abaixo da capa. Os 3 destinos se expandem, mostram
+contagem regressiva ao vivo e, em "Ver pacote", carimbo + pop-up de RESUMO do pacote
+(roteiro, passeios, hotel, transfers e preço). No resumo, "Quero esse pacote" abre o formulário.
+Os textos de cada resumo ficam em <template id="resumo-turquia|chile|bariloche"> no index.html.
+Títulos com revelação,
+balões flutuando, neve caindo (canvas leve, só roda quando visível), parallax nas cenas,
+preços contando, rota desenhada, botões magnéticos, faixa de destinos rolando.
+Tudo é desligado automaticamente para quem usa "reduzir movimento" no celular/PC.
+Nenhuma biblioteca externa (só Google Fonts).
+
+VÍDEO DO CHILE
+assets/video/chile.webm e chile.mp4 (540x960, sem som, loop, ~3,8 MB cada) + poster
+assets/img/chile-poster.webp. Toca no portão do Chile e no resumo do pacote, só quando
+está visível na tela. Com "reduzir movimento" ativado, aparece só o poster.
+
+NOSSA AGÊNCIA
+10 fotos da loja em assets/img/agencia/ (webp, ~70 KB cada), em mosaico com plaquinhas
+laranja estilo aeroporto (Check-in, Embarque, VIP...). Clique abre em tela cheia
+(setas, teclado e arrastar no celular). Item "A agência" no menu leva até a seção.
+
+VIAGEM SOB MEDIDA (destinos personalizados)
+Faixa "Seu destino não está aqui? A gente monta." (abaixo dos portões) com painel girando
+destinos, e botão "Quero outro destino" nos portões. Abre pop-up em 4 etapas: destino e estilo,
+quando/saída/dias/adultos/crianças, itens do pacote/investimento/prazo, contato + observações.
+Envia tudo para o WhatsApp. Link direto: https://SEU-DOMINIO.com.br/#sob-medida
+Pixel: InitiateCheckout ao abrir e Lead ao enviar (content_name "Destino personalizado: ...").
+
+DEPOIMENTOS COM FOTO (seção "Quem já voou com a gente")
+- Editados em assets/js/config.js > DEPOIMENTOS (texto, nomes, rota, código do voo, fotos).
+- Fotos ficam em assets/img/feedbacks/ (750x1000, vertical 3:4). Se uma foto faltar, o card
+  mostra o código do aeroporto no lugar, sem quebrar nada. Clicar na miniatura troca a foto.
+- "equipe: true" troca o selo para "Da nossa equipe" (depoimento de quem trabalha na agência).
+
+VÍDEOS DOS PORTÕES
+- Turquia, Chile e Bariloche: assets/video/<destino>.mp4 + .webm (sem som, 540x960) e poster em assets/img/<destino>-poster.webp.
+- No vídeo de Bariloche foi retirado um trecho de ~5 s com faixas pretas (formato horizontal).
