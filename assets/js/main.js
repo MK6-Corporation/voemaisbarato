@@ -15,7 +15,7 @@
     turquia:   { nome: 'Istambul + Capadócia',    datas: '10 a 19/05/2027', pessoas: '1 pessoa',  saida: 'Guarulhos (SP)',  valor: 26570 },
     chile:     { nome: 'Santiago + Valle Nevado', datas: '17 a 24/07/2027', pessoas: '2 pessoas', saida: 'Rio Branco (AC)', valor: 25930 },
     bariloche: { nome: 'Bariloche',               datas: '17 a 24/07/2027', pessoas: '2 pessoas', saida: 'Rio Branco (AC)', valor: 29236 },
-    indeciso:  { nome: 'Ainda estou decidindo' }
+    outro:     { nome: 'Outro destino' }
   };
 
   document.documentElement.classList.remove('no-js');
@@ -702,8 +702,10 @@
 
   function updateCond() {
     form.querySelectorAll('[data-show-if]').forEach(function (el) {
-      var rule = el.getAttribute('data-show-if').split('=');
-      el.classList.toggle('is-on', val(rule[0]) === rule[1]);
+      var raw = el.getAttribute('data-show-if'), neg = raw.indexOf('!=') > -1;
+      var rule = raw.split(neg ? '!=' : '=');
+      var on = neg ? (!!val(rule[0]) && val(rule[0]) !== rule[1]) : val(rule[0]) === rule[1];
+      el.classList.toggle('is-on', on);
     });
     // sugere nº de pessoas do pacote
     var p = PACOTES[val('pacote')];
@@ -717,7 +719,10 @@
     var err = e.target.closest('.qstep') && e.target.closest('.qstep').querySelector('.err');
     if (err) err.textContent = '';
     // avança sozinho na etapa 1
-    if (e.target.name === 'pacote' && current === 0) setTimeout(function () { go(1); }, 280);
+    if (e.target.name === 'pacote' && current === 0) {
+      if (e.target.value === 'outro') { setTimeout(function () { form.elements.destino_outro.focus(); }, 120); }
+      else setTimeout(function () { go(1); }, 280);
+    }
   });
 
   function show(i, back) {
@@ -740,6 +745,10 @@
     s.querySelectorAll('input[type="radio"][required]').forEach(function (r) { radiosReq[r.name] = true; });
     s.querySelectorAll('.cond.is-on input[type="radio"]').forEach(function (r) { radiosReq[r.name] = true; });
     Object.keys(radiosReq).forEach(function (n) { if (!val(n) && !msg) msg = 'Escolha uma opção para continuar.'; });
+    if (i === 0 && val('pacote') === 'outro') {
+      var dOut = form.elements.destino_outro; dOut.classList.remove('invalid');
+      if (dOut.value.trim().length < 2) { dOut.classList.add('invalid'); msg = msg || 'Digite o destino que você quer.'; }
+    }
 
     if (i === steps.length - 1) {
       s.querySelectorAll('.field input').forEach(function (inp) { inp.classList.remove('invalid'); });
@@ -777,6 +786,10 @@
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && current < steps.length - 1) {
       e.preventDefault(); go(current + 1);
     }
+  });
+
+  form.elements.destino_outro.addEventListener('input', function (e) {
+    e.target.classList.remove('invalid'); steps[0].querySelector('.err').textContent = '';
   });
 
   // máscara de telefone
@@ -1097,11 +1110,12 @@
     if (!validate(current)) return;
 
     var key = val('pacote'), p = PACOTES[key] || {};
+    if (key === 'outro') p = { nome: 'Outro destino: ' + val('destino_outro') };
     var linhas = [
       'Olá, Voe Mais Barato! Quero um orçamento.',
       '',
-      '*Pacote:* ' + p.nome + (p.datas ? ' (' + p.datas + ', ' + p.pessoas + ', saída ' + p.saida + ')' : ''),
-      '*Datas:* ' + val('datas'),
+      key === 'outro' ? '*Destino:* ' + val('destino_outro') : '*Pacote:* ' + p.nome + (p.datas ? ' (' + p.datas + ', ' + p.pessoas + ', saída ' + p.saida + ')' : ''),
+      key === 'outro' ? '*Quando:* ' + val('quando') : '*Datas:* ' + val('datas'),
       '*Viajantes:* ' + val('pessoas')
     ];
     if (key === 'turquia' && val('passaporte')) linhas.push('*Passaporte:* ' + val('passaporte'));

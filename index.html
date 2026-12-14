@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=202612142132">
+<link rel="stylesheet" href="assets/css/style.css?v=202612142136">
 
-<script src="assets/js/config.js?v=202612142132"></script>
+<script src="assets/js/config.js?v=202612142136"></script>
 <!-- Meta Pixel (o ID fica em assets/js/config.js) -->
 <script>
 if (window.VMB && VMB.PIXEL_ID) {
@@ -39,7 +39,7 @@ if (window.VMB && VMB.PIXEL_ID) {
   fbq('track', 'PageView');
 }
 </script>
-<script src="assets/js/main.js?v=202612142132" defer></script>
+<script src="assets/js/main.js?v=202612142136" defer></script>
 </head>
 <body>
 <a class="skip" href="#pacotes">Pular para os pacotes</a>
@@ -873,7 +873,12 @@ if (window.VMB && VMB.PIXEL_ID) {
         <label class="choice"><input type="radio" name="pacote" value="turquia" required><span><b>Istambul + Capadócia</b><small>10 a 19/05/27 · 1 pessoa</small></span></label>
         <label class="choice"><input type="radio" name="pacote" value="chile"><span><b>Santiago + Valle Nevado</b><small>17 a 24/07/27 · 2 pessoas</small></span></label>
         <label class="choice"><input type="radio" name="pacote" value="bariloche"><span><b>Bariloche</b><small>17 a 24/07/27 · 2 pessoas</small></span></label>
-        <label class="choice"><input type="radio" name="pacote" value="indeciso"><span><b>Ainda estou decidindo</b><small>Quero ajuda para escolher</small></span></label>
+        <label class="choice choice-outro"><input type="radio" name="pacote" value="outro"><span><b>Outro destino</b><small>Digite para onde quer ir</small></span></label>
+      </div>
+      <div class="cond outro-field" data-show-if="pacote=outro">
+        <label class="field"><span>Para onde você quer viajar?</span>
+          <input type="text" name="destino_outro" maxlength="80" placeholder="Ex.: Paris, Cancún, Gramado…" autocomplete="off">
+        </label>
       </div>
       <p class="err" role="alert"></p>
     </fieldset>
@@ -881,11 +886,22 @@ if (window.VMB && VMB.PIXEL_ID) {
     <!-- Etapa 2 -->
     <fieldset class="qstep" data-step="2">
       <legend>Sobre a viagem</legend>
-      <p class="qlabel">As datas do pacote funcionam para você?</p>
-      <div class="choices pills">
-        <label class="choice"><input type="radio" name="datas" value="Sim, exatamente essas" required><span>Sim, exatamente essas</span></label>
-        <label class="choice"><input type="radio" name="datas" value="Tenho um pouco de flexibilidade"><span>Tenho flexibilidade</span></label>
-        <label class="choice"><input type="radio" name="datas" value="Preciso de outras datas"><span>Preciso de outras datas</span></label>
+      <div class="cond" data-show-if="pacote!=outro">
+        <p class="qlabel">As datas do pacote funcionam para você?</p>
+        <div class="choices pills">
+          <label class="choice"><input type="radio" name="datas" value="Sim, exatamente essas"><span>Sim, exatamente essas</span></label>
+          <label class="choice"><input type="radio" name="datas" value="Tenho um pouco de flexibilidade"><span>Tenho flexibilidade</span></label>
+          <label class="choice"><input type="radio" name="datas" value="Preciso de outras datas"><span>Preciso de outras datas</span></label>
+        </div>
+      </div>
+      <div class="cond" data-show-if="pacote=outro">
+        <p class="qlabel">Quando você pretende viajar?</p>
+        <div class="choices pills">
+          <label class="choice"><input type="radio" name="quando" value="Nos próximos 3 meses"><span>Até 3 meses</span></label>
+          <label class="choice"><input type="radio" name="quando" value="Em 3 a 6 meses"><span>3 a 6 meses</span></label>
+          <label class="choice"><input type="radio" name="quando" value="Daqui a mais de 6 meses"><span>Mais de 6 meses</span></label>
+          <label class="choice"><input type="radio" name="quando" value="Ainda sem data definida"><span>Sem data ainda</span></label>
+        </div>
       </div>
       <p class="qlabel">Quantas pessoas vão viajar?</p>
       <div class="choices pills">

@@ -657,3 +657,4 @@ body.modal-open .wa-float{opacity:0;pointer-events:none}
 @media (max-width:700px){.dp-card.no-photo .dp-photos{aspect-ratio:16/9}}
 @media (max-width:700px){.dp-body{justify-content:flex-start}}
 @media (max-width:700px){.dp-card{grid-template-columns:minmax(0,1fr)}.dp-code{max-width:100%;white-space:normal}}
+.outro-field{margin-top:14px}
