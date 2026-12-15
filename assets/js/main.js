@@ -255,11 +255,11 @@
 
     var DESTS = [
       { from: { n: 'GRU', lat: -23.43, lon: -46.47 }, to: { n: 'IST', lat: 41.27, lon: 28.75 }, extra: { n: 'Capadócia', lat: 38.64, lon: 34.83 },
-        board: { dest: 'ISTAMBUL+CAPAD.', from: 'GRU', date: '10 MAI 27', pax: '1', price: 'R$ 2.657' }, href: '#pacote-turquia', sr: 'Istambul e Capadócia, saída de Guarulhos em 10 de maio de 2027, 1 pessoa, 10 vezes de R$ 2.657' },
+        board: { dest: 'ISTAMBUL+CAPAD.', from: 'GRU', date: '10 MAI 27', pax: '1', price: 'R$ 2.657' }, href: '#pacote-turquia', sr: 'Istambul e Capadócia, saída de Guarulhos em 10 de maio de 2027, 1 pessoa, a partir de 10 vezes de R$ 2.657' },
       { from: { n: 'RBR', lat: -9.87, lon: -67.9 }, to: { n: 'SCL', lat: -33.39, lon: -70.79 }, extra: { n: 'Valle Nevado', lat: -33.35, lon: -70.25 },
-        board: { dest: 'SANTIAGO', from: 'RBR', date: '17 JUL 27', pax: '2', price: 'R$ 2.593' }, href: '#pacote-chile', camOff: -30, sr: 'Santiago e Valle Nevado, saída de Rio Branco em 17 de julho de 2027, 2 pessoas, 10 vezes de R$ 2.593' },
+        board: { dest: 'SANTIAGO', from: 'RBR', date: '17 JUL 27', pax: '2', price: 'R$ 2.593' }, href: '#pacote-chile', camOff: -30, sr: 'Santiago e Valle Nevado, saída de Rio Branco em 17 de julho de 2027, 2 pessoas, a partir de 10 vezes de R$ 2.593' },
       { from: { n: 'RBR', lat: -9.87, lon: -67.9 }, to: { n: 'BRC', lat: -41.15, lon: -71.16 }, extra: null,
-        board: { dest: 'BARILOCHE', from: 'RBR', date: '17 JUL 27', pax: '2', price: 'R$ 2.923,60' }, href: '#pacote-bariloche', camOff: -30, sr: 'Bariloche, saída de Rio Branco em 17 de julho de 2027, 2 pessoas, 10 vezes de R$ 2.923,60' }
+        board: { dest: 'BARILOCHE', from: 'RBR', date: '17 JUL 27', pax: '2', price: 'R$ 2.923,60' }, href: '#pacote-bariloche', camOff: -30, sr: 'Bariloche, saída de Rio Branco em 17 de julho de 2027, 2 pessoas, a partir de 10 vezes de R$ 2.923,60' }
     ];
 
     function vec(lat, lon) {
