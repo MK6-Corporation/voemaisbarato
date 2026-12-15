@@ -14,7 +14,7 @@ O QUE VOCÊ PRECISA TROCAR (PENDÊNCIAS)
 [ ] assets/js/config.js  -> PIXEL_ID  (ID do Meta Pixel; vazio = Pixel desligado)
 [ ] assets/js/config.js  -> WHATSAPP  (formato 55 + DDD + número, só dígitos)
 [ ] index.html           -> og:image: troque "SEU-DOMINIO.com.br" pelo domínio real
-[ ] index.html (rodapé)  -> CNPJ e Cadastur: [PREENCHER]
+[x] CNPJ / Cadastur no rodapé: 59.564.813/0001-57
 [x] Endereço: Rio Branco, Acre (trocar pelo endereço completo se quiser, seção Nossa agência)
 [ ] privacidade.html     -> razão social, CNPJ e e-mail de contato (modelo base, revisar)
 [ ] [TROCAR FOTO] As imagens dos pacotes são ilustrações animadas em SVG (balões na
