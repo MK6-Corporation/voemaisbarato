@@ -6,7 +6,7 @@ window.VMB = {
   PIXEL_ID: '',
 
   // WhatsApp que recebe os leads, formato 55 + DDD + número, só dígitos.  [PENDENTE]
-  WHATSAPP: '5500000000000',
+  WHATSAPP: '556892607341', // 55 + 68 + 9260-7341
 
   INSTAGRAM: 'https://www.instagram.com/voemaisbaratoviagens/',
 

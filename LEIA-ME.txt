@@ -12,7 +12,7 @@ O QUE VOCÊ PRECISA TROCAR (PENDÊNCIAS)
 [ ] assets/js/config.js  -> FEEDBACKS: prints de clientes salvos em assets/img/feedbacks/
     (enquanto as duas listas estiverem vazias, a seção mostra só o botão "siga no Instagram")
 [ ] assets/js/config.js  -> PIXEL_ID  (ID do Meta Pixel; vazio = Pixel desligado)
-[ ] assets/js/config.js  -> WHATSAPP  (formato 55 + DDD + número, só dígitos)
+[x] WhatsApp: 55 68 9260-7341 (assets/js/config.js)
 [ ] index.html           -> og:image: troque "SEU-DOMINIO.com.br" pelo domínio real
 [x] CNPJ / Cadastur no rodapé: 59.564.813/0001-57
 [x] Endereço: Rio Branco, Acre (trocar pelo endereço completo se quiser, seção Nossa agência)
