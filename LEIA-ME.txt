@@ -54,7 +54,7 @@ Tudo é desligado automaticamente para quem usa "reduzir movimento" no celular/P
 Nenhuma biblioteca externa (só Google Fonts).
 
 VÍDEO DO CHILE
-assets/video/chile.mp4 (480x854, sem som, loop, ~1,8 MB) + poster
+assets/video/chile.mp4 (432x768, sem som, loop, ~1 MB) + poster
 assets/img/chile-poster.webp. Toca no portão do Chile e no resumo do pacote, só quando
 está visível na tela. Com "reduzir movimento" ativado, aparece só o poster.
 
